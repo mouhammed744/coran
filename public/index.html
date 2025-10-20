@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concours de Lecture du Coran - Inscription</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header avec motif islamique -->
+        <header class="header">
+            <div class="islamic-pattern"></div>
+            <div class="header-content">
+                <div class="mosque-icon">
+                    <i class="fas fa-mosque"></i>
+                </div>
+                <h1 class="main-title">
+                    <span class="arabic-text">مسابقة تلاوة القرآن الكريم</span>
+                    <span class="french-text">Concours de Lecture du Saint Coran</span>
+                </h1>
+                <p class="subtitle">Participez à notre concours de récitation coranique</p>
+            </div>
+        </header>
+
+        <!-- Section principale -->
+        <main class="main-content">
+            <!-- Statut des inscriptions -->
+            <div class="inscription-status" id="inscriptionStatus" style="display: none;">
+                <div class="status-icon" id="statusIcon">
+                    <i class="fas fa-info-circle"></i>
+                </div>
+                <div class="status-message" id="statusMessage">
+                    Chargement du statut des inscriptions...
+                </div>
+            </div>
+
+            <div class="form-container" id="formContainer">
+                <div class="form-header">
+                    <h2>Inscription au Concours</h2>
+                    <p class="form-description">
+                        Remplissez ce formulaire pour vous inscrire au concours de lecture du Saint Coran.
+                        Votre inscription sera confirmée par email.
+                    </p>
+                </div>
+
+                <form id="inscriptionForm" class="inscription-form">
+                    <div class="form-group">
+                        <label for="prenom" class="form-label">
+                            <i class="fas fa-user"></i>
+                            Prénom *
+                        </label>
+                        <input 
+                            type="text" 
+                            id="prenom" 
+                            name="prenom" 
+                            class="form-input" 
+                            required
+                            placeholder="Votre prénom"
+                        >
+                        <div class="error-message" id="prenom-error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nom" class="form-label">
+                            <i class="fas fa-user-tag"></i>
+                            Nom de famille *
+                        </label>
+                        <input 
+                            type="text" 
+                            id="nom" 
+                            name="nom" 
+                            class="form-input" 
+                            required
+                            placeholder="Votre nom de famille"
+                        >
+                        <div class="error-message" id="nom-error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sexe" class="form-label">
+                            <i class="fas fa-venus-mars"></i>
+                            Sexe *
+                        </label>
+                        <select id="sexe" name="sexe" class="form-select" required>
+                            <option value="">Sélectionnez votre sexe</option>
+                            <option value="masculin">Masculin</option>
+                            <option value="feminin">Féminin</option>
+                        </select>
+                        <div class="error-message" id="sexe-error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="suggestions" class="form-label">
+                            <i class="fas fa-lightbulb"></i>
+                            Suggestions (optionnel)
+                        </label>
+                        <textarea 
+                            id="suggestions" 
+                            name="suggestions" 
+                            class="form-textarea" 
+                            rows="4"
+                            placeholder="Vos suggestions pour améliorer le concours..."
+                        ></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            <i class="fas fa-paper-plane"></i>
+                            <span class="btn-text">S'inscrire au Concours</span>
+                            <div class="loading-spinner" style="display: none;">
+                                <i class="fas fa-spinner fa-spin"></i>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="form-note">
+                        <i class="fas fa-info-circle"></i>
+                        Les champs marqués d'un astérisque (*) sont obligatoires.
+                    </div>
+                </form>
+            </div>
+
+            <!-- Message de confirmation -->
+            <div class="confirmation-message" id="confirmationMessage" style="display: none;">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Inscription Réussie!</h3>
+                <p>Barakallahu fik! Votre inscription a été enregistrée avec succès.</p>
+                <p class="participant-number" id="participantNumber" style="font-size: 1.2rem; color: #2E8B57; font-weight: bold; margin: 1rem 0;">
+                    Vous êtes le participant n°<span id="numeroParticipant">-</span>
+                </p>
+                <p class="arabic-blessing">جزاك الله خيراً</p>
+                <p class="email-status" id="emailStatus">Email de confirmation envoyé!</p>
+                <button class="return-btn" onclick="resetForm()">
+                    Nouvelle inscription
+                </button>
+            </div>
+
+            <!-- Message d'erreur -->
+            <div class="error-message-container" id="errorMessage" style="display: none;">
+                <div class="error-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h3>Erreur</h3>
+                <p id="errorText">Une erreur s'est produite lors de l'inscription.</p>
+                <button class="return-btn" onclick="hideError()">
+                    Réessayer
+                </button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="arabic-verse">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</div>
+                <p class="verse-translation">
+                    "Et récite le Coran lentement et clairement" - Sourate Al-Muzzammil (73:4)
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+
